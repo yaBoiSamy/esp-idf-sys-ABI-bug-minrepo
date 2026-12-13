@@ -1,0 +1,19 @@
+[build]
+target = "xtensa-esp32s3-espidf"
+
+[target.xtensa-esp32s3-espidf]
+linker = "ldproxy"
+runner = "espflash flash --monitor"
+rustflags = [
+    "--cfg", "espidf_time64",
+    "--cfg", "espidf_picolibc",
+]
+
+[unstable]
+build-std = ["std", "panic_abort"]
+
+[env]
+MCU="esp32s3"
+ESP_IDF_VERSION = "v6.1.1"
+#uncomment this for workaround
+#BINDGEN_EXTRA_CLANG_ARGS_xtensa_esp32s3_espidf = "-fshort-wchar"
